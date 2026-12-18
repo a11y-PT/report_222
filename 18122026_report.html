@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório Bairro Comercial Digital de Lagoa (Açores)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .skip-link { position: absolute; top: -40px; left: 0; background: #000; color: white; padding: 8px; z-index: 100; transition: top 0.3s ease; }
+    .skip-link:focus { top: 0; }
+    .visually-hidden-focusable:not(:focus):not(:focus-within) { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    body { 
+      background-color: #ffffff; 
+      padding-top: 2rem; 
+      padding-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container { 
+      max-width: 900px;
+      width: 100%;
+      background-color: transparent; 
+      padding-top: 1rem;
+      padding-bottom: 2rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .report-footer {
+      width: 100%;
+      align-self: stretch;
+      background-color: #ffffff;
+      color: #4a5568;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      font-size: 0.8rem;
+      border-top: 1px solid #e0e0e0;
+      margin-top: auto;
+    }
+    .report-footer p { margin: 0.2rem 0; }
+    h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    em {font-size: 1.3rem;}
+    .status-ok { color: #ffffff; background-color: #0E8A16; padding: 0.25rem 0.5rem; border-radius: 50px; font-weight: 500; display: inline-block; }
+    .status-nok { color: #ffffff; background-color: #B60205; padding: 0.25rem 0.5rem; border-radius: 50px; font-weight: 500; display: inline-block; }
+    .status-melhoria { color: #856404; background-color: #fff3cd; padding: 0.25rem 0.5rem; border-radius: 50px; font-weight: 500; display: inline-block; }
+    .status-na { color: #000; background-color: #C2E0C6; padding: 0.25rem 0.5rem; border-radius: 50px; font-weight: 500; display: inline-block; }
+    .requirement-title { margin-top: 2rem; }
+    .requirement-title h4, .requirement-title h3 { color: #000; }
+    .mb-4 ul li a { color: #1e3a8a; text-decoration: none; }
+    .mb-4 ul li a:hover { color: #1e40af; text-decoration: underline; }
+    summary.index-summary { display: list-item; font-weight: 700; font-size: 1.25rem !important; color: #000; cursor: pointer; }
+    summary.index-summary:focus { outline: 3px solid #333399; outline-offset: 2px; }
+    .evidence-list { list-style-type: disc; padding-left: 1.5rem; margin: 1rem 0; }
+    .evidence-item { margin: 0.5rem 0; padding: 1.5rem; border-radius: 4px; background-color: #f6f6f6; color: #000; list-style: none; margin-left: -1.5rem; border-style: solid; border-width: 0.1rem 0.1rem 0.2rem 0.1rem; border-color: #949494; }
+    .evidence-labels { font-size: 0.85em; display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+    .label-tag { padding: 0.125rem 0.375rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 500; color: white; display: inline-block; margin-right: 0.25rem; }
+    .label-checklist { background-color: #5319E7; }
+    .label-auto { background-color: #5319E7; }
+    .label-declaracao { background-color: #5319E7; }
+    .label-outras { background-color: #5319E7; }
+    .label-melhoria { background-color: #FBCA04; color: #000; }
+    .label-na { background-color: #C2E0C6; color: #000; }
+    .label-ok { background-color: #0E8A16; }
+    .label-nok { background-color: #B60205; }
+    .label-requisito { background-color: #0052CC; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .report-section { border-bottom: 3px solid #000000; padding-bottom: 2rem; margin-bottom: 2rem; }
+    .report-section:last-of-type { border-bottom: none; }
+    .checklist-section { border-bottom: 3px solid #000000; padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+    .avaliacao-manual-section { padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+    .checklist-section:last-of-type { border-bottom: none; }
+    .issue-link { color: #1e3a8a; text-decoration: none; }
+    .issue-link:hover { text-decoration: underline; color: #1e40af; }
+    table.table caption { caption-side: top; text-align: left; padding-bottom: 0.5rem; font-weight: 600; color: #000; }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link visually-hidden-focusable">Saltar para o conteúdo principal</a>
+  <div class="container mt-4" id="conteudo-principal">
+    <header class="mb-4">
+        <h1>Relatório Avaliação de Candidatura<br><em>Bairro Comercial Digital de Lagoa (Açores)</em></h1>
+    </header>
+
+    <section class="mb-4">
+      <ul>
+        <li>Avaliação feita por: ARTE. I.P. - Núcleo de Experiência e Usabilidade</li>
+        <li>Data de criação: 23/10/2026</li>
+        <li>Última atualização: 18/12/2026</li>
+        <li>URL: <a href="https://www.lagoadigital.com/" target="_blank" rel="noopener noreferrer">https://www.lagoadigital.com/</a></li>
+        <li>Propriedade: Bairro Comercial Digital de Lagoa</li>
+        <li>Candidatura: Bronze</li>
+        <li>Progresso (% de requisitos auditados): 100%</li>
+      </ul>
+    </section>
+
+    <nav class="mb-4 report-section" aria-label="Índice">
+      <details open>
+        <summary class="index-summary">Índice</summary>
+        <ul>
+          <li><a href="#introducao">Introdução</a></li>
+          
+          <li><a href="#avaliacao-automatica">Avaliação automática</a></li>
+          
+          <li><a href="#avaliacao-manual">Avaliação manual</a>
+            <ul class="indent-list">
+              
+              <li><a href="#checklist-10-aspetos">Checklist 10 aspetos</a>
+                <ul class="indent-list">
+                  <li><a href="#req-chk10-r-1.1">Requisito 1.1 - O menu de navegação deve estar estruturado como uma lista de opções</a></li><li><a href="#req-chk10-r-1.2">Requisito 1.2 - É possível selecionar as opções e as subopções do menu quer com rato quer com teclado</a></li><li><a href="#req-chk10-r-1.3">Requisito 1.3 - As imagens-link, caso existam no menu, devem ter o correspondente equivalente alternativo em texto</a></li><li><a href="#req-chk10-r-2.1">Requisito 2.1 - Existe um título h1 marcado na página</a></li><li><a href="#req-chk10-r-2.2">Requisito 2.2 - Existe uma marcação hierarquizada de títulos e subtítulos na página (h1...h6)</a></li><li><a href="#req-chk10-r-4.1">Requisito 4.1 - Ao clicar com o rato na etiqueta, o cursor surge no respetivo campo de edição</a></li><li><a href="#req-chk10-r-4.2">Requisito 4.2 - É possível identificar os campos de preenchimento obrigatório quando se usa apenas um leitor de ecrã</a></li><li><a href="#req-chk10-r-4.3">Requisito 4.3 - É possível localizar e ler as mensagens de erro usando apenas um leitor de ecrã</a></li><li><a href="#req-chk10-r-5.1">Requisito 5.1 - A imagem ou gráfico tem um equivalente alternativo em texto curto e correto</a></li><li><a href="#req-chk10-r-5.2">Requisito 5.2 - O gráfico é acompanhado de uma descrição longa</a></li><li><a href="#req-chk10-r-6.1">Requisito 6.1 - No corpo de um documento, o rácio de contraste entre a cor do texto normal (menor que 18 pontos ou menor que 14 pontos negrito) e a cor do fundo é superior a 4,5:1</a></li><li><a href="#req-chk10-r-7.1">Requisito 7.1 - Deve ser possível ativar os botões de controlo do leitor quer com o rato quer com o teclado</a></li><li><a href="#req-chk10-r-8.3">Requisito 8.3 - Quando se retira a CSS, deve ser possível reconhecer a semântica dos diversos elementos</a></li><li><a href="#req-chk10-r-8.4">Requisito 8.4 - Quando se retira a CSS, a informação relevante permanece visível</a></li><li><a href="#req-chk10-r-9.1">Requisito 9.1 - Quando a caixa de diálogo é aberta, o foco (cursor do Browser) move-se para um elemento dentro da caixa de diálogo</a></li><li><a href="#req-chk10-r-9.3">Requisito 9.3 - A caixa de diálogo tem de ter um mecanismo que permita sair ou fechar a caixa, quer através de teclado quer através de um dispositivo apontador</a></li><li><a href="#req-chk10-r-9.4">Requisito 9.4 - Quando a caixa de diálogo fecha, o foco (cursor do Browser) deve voltar ao elemento interativo que a invocou</a></li><li><a href="#req-chk10-r-10.1">Requisito 10.1 - Nos ficheiros PDF é possível, no mínimo, extrair o conteúdo textual para formato TXT</a></li>
+                </ul>
+              </li>
+              
+              <li><a href="#checklist-conteudo">Checklist Conteúdo</a>
+                <ul class="indent-list">
+                  <li><a href="#req-conteudo-r-1.2">Requisito 1.2 - Os termos mais complexos têm uma definição agregada</a></li><li><a href="#req-conteudo-r-1.3">Requisito 1.3 - Cada bloco de conteúdo contém a sua data de atualização</a></li><li><a href="#req-conteudo-r-2.2">Requisito 2.2 - A informação secundária (datas, autores) utiliza, no mínimo, um tamanho de letra de 10 pontos</a></li><li><a href="#req-conteudo-r-3.2">Requisito 3.2 - A navegação principal está sempre visível e sempre no mesmo local</a></li><li><a href="#req-conteudo-r-4.1">Requisito 4.1 - Os documentos longos têm um índice no topo com hiperligações internas para o mesmo</a></li><li><a href="#req-conteudo-r-5.2">Requisito 5.2 - Os elementos interativos têm uma dimensão mínima de 44px CSS (44 pontos) (vertical e horizontal)</a></li>
+                </ul>
+              </li>
+              
+              <li><a href="#outras-violacoes">Outras violações</a></li>
+            </ul>
+          </li>
+          
+          <li><a href="#etiquetas">Significado das etiquetas utilizadas</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <section id="introducao" class="mb-5 report-section">
+      <h2>Introdução</h2>
+      <p>O website <a href="https://www.lagoadigital.com/" target="_blank">https://www.lagoadigital.com/</a> <strong><span class="status-nok"><span class="sr-only">etiqueta: </span>não passa</span></strong> nos requisitos mínimos do Selo de Usabilidade e Acessibilidade.</p>
+
+      <table class="table table-bordered">
+        <caption>Estado das avaliações efetuadas</caption>
+        <thead><tr><th>Tipo de avaliação</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Avaliação Automática</td><td><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></td></tr>
+          <tr><td>Avaliação Manual</td><td><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></td></tr>
+        </tbody>
+      </table>
+      <p>Das avaliações manuais efetuadas obtiveram-se os resultados que se sintetizam na tabela seguinte.</p>
+      <table class="table table-bordered">
+        <caption>Níveis de conformidade das avaliações manuais</caption>
+        <thead><tr><th>Checklist</th><th>Conformidade alcançada</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>10 aspetos</td><td>44.4% (12/27)</td><td><span class="status-nok"><span class="sr-only">etiqueta: </span>Não passa</span></td></tr>
+          <tr><td>Conteúdo</td><td>64.7% (11/17)</td><td><span class="status-nok"><span class="sr-only">etiqueta: </span>Não passa</span></td></tr>
+          
+        </tbody>
+      </table>
+      <p><strong>Nota:</strong> para passar os requisitos do Selo é necessário alcançar um nível de conformidade superior ou igual a 75% em cada uma das 3 checklists.</p></section>
+
+    <section id="avaliacao-automatica" class="mb-5 report-section">
+      <h2>Avaliação automática</h2>
+      <p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+      <p>Para a produção das evidências do presente capítulo, foram utilizadas ferramentas automatizadas de avaliação de requisitos de acessibilidade de acordo com a norma WCAG 2.1 'AA'. A amostra em análise pelas ferramentas é composta pela Homepage mais todas as páginas diretamente hiperligadas por ela, pertencentes ao domínio.</p>
+      
+      <p>Lista de evidências recolhidas:</p>
+      <ul class="evidence-list">
+            <li class="evidence-item">
+              <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/2" class="issue-link" target="_blank" rel="noopener noreferrer">issue #2</a> <strong>Existem erros de acessibilidade</strong></p>
+              <div class="evidence-labels"><span class="label-tag label-auto"><span class="sr-only">etiqueta: </span>av auto</span><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span></div>
+              <div class="issue-content"><p>Efetuámos também uma análise com o validador Rocket Validator, que recolheu uma amostra de 20 páginas, e identificou 711 erros de acessibilidade.</p>
+<p>Para mais informações partilhamos o <a href="https://rocketvalidator.com/s/3a309d9e-436e-4083-af9a-172904008bda">relatório da análise automática feita pelo Rocket Validator.</a></p>
+</div>
+            </li>
+            <li class="evidence-item">
+              <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/1" class="issue-link" target="_blank" rel="noopener noreferrer">issue #1</a> <strong>Avaliação Automática - Accessmonitor/Observatório (em atualização)</strong></p>
+              <div class="evidence-labels"><span class="label-tag label-auto"><span class="sr-only">etiqueta: </span>av auto</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span></div>
+              <div class="issue-content"><p>Avaliámos a amostra com o Accessmonitor, de acordo com o método Home+, tendo sido avaliadas, no total, 19 páginas.</p>
+<p>Destas páginas, a seguinte página tem pontuação abaixo de 9:</p>
+<p><a href="https://www.lagoadigital.com/estacionamento">https://www.lagoadigital.com/estacionamento</a> | 8.9</p>
+<p>Para mais informação sobre os erros de acessibilidade que existem nessas páginas podem consultar o ficheiro .csv:<br><a href="https://github.com/user-attachments/files/34385439/04112026_lagoadigital.csv">04112026_lagoadigital.csv</a></p>
+<p>A correção desses erros fará aumentar a pontuação.</p>
+<p>Nota: A atualização ainda não foi efetuada no ambiente de produção nem no Observatório, pelo que estes valores ainda não se encontram públicos.</p>
+<img src="https://github.com/user-attachments/assets/0f2945cf-b84e-4161-9299-1d4a787a9b1d" alt="Image" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p>Figura 1 - Indicadores e conformidade do sítio web</p>
+</div>
+            </li></ul></section>
+
+    <section id="avaliacao-manual" class="mb-5 mt-5 avaliacao-manual-section">
+      <h2>Avaliação manual</h2>
+      <p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+      <p>A avaliação manual é feita por inspeção perícial dos diversos requisitos constantes da:</p>
+      <ul>
+        <li>checklist <strong>10 aspetos críticos de acessibilidade funcional</strong>;</li>
+        <li>checklist <strong>Conteúdo</strong> (se candidato a Selo Bronze);</li>
+        
+      </ul>
+      <p>Sempre que os auditores localizam uma falha grave de um requisito de acessibilidade que, embora não faça parte do esquema de requisitos do Selo, se enquadre no âmbito das violações das WCAG 2.1 'AA' do W3C, tal referência é anotada em "Outras violações" do presente capítulo. Apesar destas violações não se apresentarem com carácter vinculativo no esquema de requisitos do Selo, recomenda-se que as mesmas sejam corrigidas.</p>
+      <div class="checklist-section">
+        <h3 id="checklist-10-aspetos">Checklist 10 aspetos</h3>
+        <p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+        
+      <p><strong>Nível de conformidade:</strong></p>
+        <ul>
+          <li><strong>Checklist 10 aspetos</strong>: 44.4% (12/27)
+            <ul>
+              <li>Requisitos avaliados: 27 (27 aplicáveis)</li>
+              <li>Requisitos OK: 12</li>
+              <li>Requisitos NOK: 15</li>
+              
+            </ul>
+          </li>
+        </ul>
+    
+        <h4 class="requirement-title" id="req-chk10-r-1.1">Requisito 1.1 - O menu de navegação deve estar estruturado como uma lista de opções</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/36" class="issue-link" target="_blank" rel="noopener noreferrer">issue #36</a> <strong>Menu de navegação não estruturado como lista</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 1.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>O menu de navegação deve estar estruturado como uma lista de opções. </p>
+<ul>
+<li><a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n11">Ver requisito 1.1 da lista 10 aspetos</a></li>
+</ul>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>O menu principal, os submenus e o menu do rodapé estão estruturados como lista (<code>&lt;ul&gt;</code> com <code>&lt;li&gt;</code>). No entanto, no rodapé da <a href="https://www.lagoadigital.com/">página inicial</a>, as ligações das redes sociais (Facebook, X e Instagram) são 3 <code>&lt;a&gt;</code> soltos num <code>&lt;div&gt;</code>, pelo que as tecnologias de apoio não anunciam que se trata de um grupo de ligações nem quantos itens tem.</p>
+<p>Na lista de atalhos do cabeçalho, o primeiro item é a temperatura ("18ºC"), um <code>&lt;li&gt;</code> que não é ligação nem botão e que está misturado com as opções de navegação (Pesquisar, Translate, Login, Accessibility e Menu).</p>
+<img src="https://github.com/user-attachments/assets/0e34c82e-41ba-4afc-9162-b9a96dcbf0e2" alt="R1 1-figura1-menu-lista" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Menu principal com os itens em lista.</em></p>
+<img src="https://github.com/user-attachments/assets/36b60d61-e51d-4861-83ce-ba2e8ee1c40b" alt="R1 1-figura2-rodape-listas-v2" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Menu do rodapé em lista e ligações das redes sociais sem lista.</em></p>
+<img src="https://github.com/user-attachments/assets/822da0f2-aef3-4ce3-a04b-edd9cf736aab" alt="R1 1-figura3-atalhos-temperatura" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 3 - Lista de atalhos do cabeçalho com a temperatura como item sem ligação.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Agrupar as ligações das redes sociais numa lista (<code>&lt;ul&gt;</code> com um <code>&lt;li&gt;</code> por ligação).</li>
+<li>Retirar a temperatura da lista de atalhos, ou apresentá-la fora da lista de opções de navegação.</li>
+<li>Aplicar a mesma estrutura de lista a todos os blocos de ligações de navegação do website.</li>
+</ul>
+<p>Referência: <a href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html">Understanding SC 1.3.1: Informação e relações</a></p>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-1.2">Requisito 1.2 - É possível selecionar as opções e as subopções do menu quer com rato quer com teclado</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/37" class="issue-link" target="_blank" rel="noopener noreferrer">issue #37</a> <strong>Opções do menu selecionáveis com rato e teclado</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 1.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>É possível selecionar as opções e as subopções do menu quer com rato quer com teclado.</p>
+<ul>
+<li><a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n12">Ver requisito 1.2 da lista 10 aspetos</a></li>
+</ul>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>O menu pode ser aberto e percorrido com rato e teclado, incluindo o submenu "O Bairro", que indica o estado com <code>aria-expanded</code>. No entanto, no menu compacto, o botão "Menu" (<code>&lt;a href="#" aria-controls="nav-menu-l1__nav-wrapper" aria-expanded="false"&gt;</code>) está estruturalmente fora da <code>&lt;nav&gt;</code> e do contentor que a envolve, pelo que não faz parte da navegação identificada pelas tecnologias de apoio.</p>
+<img src="https://github.com/user-attachments/assets/b231e9e3-d6e7-4c0b-96ce-248475dc8284" alt="R1 2-figura1-botao-menu-fora-nav-v3 (1)" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Botão "Menu" fora da estrutura da nav.</em></p>
+<img src="https://github.com/user-attachments/assets/4e9f2629-bf64-4b93-88c7-be444ba5dd51" alt="R1 2-figura2-submenu-teclado-v2" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Menu compacto aberto por teclado, com o submenu "O Bairro" operável.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Posicionar o botão do menu estruturalmente dentro da <code>&lt;nav&gt;</code>, antes da lista de opções.</li>
+<li>Usar <code>&lt;button&gt;</code> em vez de <code>&lt;a href="#"&gt;</code> no botão que abre e fecha o menu.</li>
+<li>Mostrar o botão só nas resoluções em que o menu fica compacto (por exemplo, com <code>display: none</code> ou <code>aria-hidden="true"</code> nas restantes).</li>
+</ul>
+<p>Referência: <a href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html">Understanding SC 1.3.1: Informação e relações</a></p>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-1.3">Requisito 1.3 - As imagens-link, caso existam no menu, devem ter o correspondente equivalente alternativo em texto</h4>
+<div class="requirement-content">
+<p><span class="status-ok"><span class="sr-only">etiqueta: </span>OK</span> (no entanto contém 1 melhoria que se recomenda efetuar)</p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/38" class="issue-link" target="_blank" rel="noopener noreferrer">issue #38</a> <strong>Texto alternativo dos controlos do menu em idioma diferente do da página</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 1.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>As imagem-link, caso existam no menu, devem ter o correspondente equivalente alternativo em texto.</p>
+<ul>
+<li><a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n13">Ver requisito 1.3 da lista 10 aspetos</a></li>
+</ul>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Os controlos de ícone do cabeçalho têm texto alternativo, transmitido por texto escondido dentro da própria ligação, pelo que o critério é cumprido. No entanto, os nomes de "Translate", "Login" e "Accessibility" e o <code>alt</code> das opções de idioma ("Portuguese", "English", "French" e "Spanish") estão em inglês, numa página em português (<code>&lt;html lang="pt-pt"&gt;</code>), sem <code>lang</code> nos elementos. Cada opção de idioma repete ainda o nome (imagem e texto), por exemplo "PortuguesePortuguese".</p>
+<img src="https://github.com/user-attachments/assets/a31d3c8c-456a-44d7-b12a-30ac625462b7" alt="R1 3-figura1-nomes-em-ingles-v3" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Nomes dos atalhos e opções de idioma em inglês numa página em português.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Fornecer o texto alternativo no mesmo idioma da página (por exemplo, "Traduzir", "Iniciar sessão" e "Acessibilidade") ou, se ficar noutra língua, indicar o <code>lang</code> correspondente.</li>
+<li>Nas opções de idioma, indicar o nome de cada idioma uma só vez (por exemplo, o texto da ligação, com a imagem como decorativa).</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-2.1">Requisito 2.1 - Existe um título h1 marcado na página</h4>
+<div class="requirement-content">
+<p><span class="status-ok"><span class="sr-only">etiqueta: </span>OK</span> (no entanto contém 1 melhoria que se recomenda efetuar)</p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/39" class="issue-link" target="_blank" rel="noopener noreferrer">issue #39</a> <strong> O h1 não está atribuído ao logotipo na homepage</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 2.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Existe um título <code>&lt;h1&gt;</code> marcado na página.</p>
+<ul>
+<li><a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n21">Ver requisito 2.1 da lista 10 aspetos</a></li>
+</ul>
+</blockquote>
+<p><strong>Evidencias:</strong><br>Ao logótipo da homepage deve estar atribuído o <code>h1</code> e o texto alternativo correto, com o nome por extenso da entidade. Verifica-se que o h1 da página inicial está correto. Contudo, estruturalmente ele não está a fazer parte do logotipo:</p>
+<img src="https://github.com/user-attachments/assets/bace7fbe-d13e-40d9-a71d-33bd9bf780d4" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+<p><strong>Recomendações:</strong><br>Estruturar o logotipo da página inicial dentro do <code>h1</code>.</p>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-2.2">Requisito 2.2 - Existe uma marcação hierarquizada de títulos e subtítulos na página (h1...h6)</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/40" class="issue-link" target="_blank" rel="noopener noreferrer">issue #40</a> <strong>Existem títulos que não estão sendo atribuídos como cabeçalhos</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 2.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>Existe uma marcação hierarquizada de títulos e subtítulos na página <code>&lt;h1&gt;...&lt;h6&gt;</code>.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n22">ver requisito 2.2 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidencias:</strong><br>Na página <a href="https://www.lagoadigital.com/o-bairro-comercial-digital">https://www.lagoadigital.com/o-bairro-comercial-digital</a> os títulos "O que é?", "Objetivos", "Objetivos específicos", "Contactos" não estão sendo estruturados como headings <code>h2</code>:</p>
+<img src="https://github.com/user-attachments/assets/0e6b8544-52c0-4b5c-82bf-437c8a628d2b" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+<p><strong>URLs a verificar</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/o-bairro-comercial-digital">https://www.lagoadigital.com/o-bairro-comercial-digital</a></li>
+<li><a href="https://www.lagoadigital.com/eixos-de-intervencao-e-beneficios">https://www.lagoadigital.com/eixos-de-intervencao-e-beneficios</a></li>
+<li><a href="https://www.lagoadigital.com/obairro">https://www.lagoadigital.com/obairro</a> - título "caracterização" e "Ruas abrangidas"</li>
+<li><a href="https://www.lagoadigital.com/obairro/faq-perguntas-frequentes">https://www.lagoadigital.com/obairro/faq-perguntas-frequentes</a></li>
+<li><a href="https://www.lagoadigital.com/politica-de-privacidade">https://www.lagoadigital.com/politica-de-privacidade</a></li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Os títulos devem ser estruturados como cabeçalhos (h2, h3, ... , h6). </li>
+<li>Não deverá existir saltos entre os níveis dos cabeçalhos, por exemplo, do h2 para o h5.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-4.1">Requisito 4.1 - Ao clicar com o rato na etiqueta, o cursor surge no respetivo campo de edição</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/46" class="issue-link" target="_blank" rel="noopener noreferrer">issue #46</a> <strong> Etiqueta estruturada com link</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 4.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Ao clicar com o rato na etiqueta, o cursor surge no respetivo campo de edição.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n41">ver requisito 4.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências:</strong><br>O campo "Li e aceito os termos e condições da <a href="https://www.lagoadigital.com/submeter-ocorrencia#">Política de Privacidade</a>" é uma checkbox composta pela sua etiqueta e um link. </p>
+<p>O uso de elementos interativos dentro de uma etiqueta não é recomendável pois gera problemas com as tecnologias de apoio:</p>
+<img src="https://github.com/user-attachments/assets/a607090b-6132-4ae1-bd46-95ef98305a7d" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><strong>URLs a verificar:</strong><br><a href="https://www.lagoadigital.com/submeter-ocorrencia">https://www.lagoadigital.com/submeter-ocorrencia</a> - etapa 3</p>
+<p><strong>Recomendações:</strong><br>Estruturar o link fora da <code>label</code>. Para isso é necessário ajustar o texto da etiqueta para que a leitura seja clara. Por exemplo:<br><code>&lt;label&gt; &lt;input type="checkbox"/&gt; Li e aceito os termos e condições da Política de Privacidade &lt;/label&gt; &lt;a&gt; Consulte a política de privacidade &lt;/a&gt;</code></p>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/45" class="issue-link" target="_blank" rel="noopener noreferrer">issue #45</a> <strong>A etiqueta não está visível</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 4.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Ao clicar com o rato na etiqueta, o cursor surge no respetivo campo de edição.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n41">ver requisito 4.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidencias:</strong><br>O campo "Pesquisar" embora tenha uma etiqueta corretamente associada ao campo, ela não está visível. Adicionalmente, o nome do campo não informa corretamente o que deve ser preenchido:</p>
+<img src="https://github.com/user-attachments/assets/e7bc2784-f5c2-46de-9980-e1ca813f123d" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<hr>
+<p>O campo de inserção de fotos como anexo, para além de estar estruturado de forma inapropriada a sua <code>label</code> está vazia:</p>
+<img src="https://github.com/user-attachments/assets/301b8ba6-a692-4a98-af3b-c7fac239dc60" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+
+<p><strong>URL a verificar</strong><br><a href="https://www.lagoadigital.com/submeter-ocorrencia">https://www.lagoadigital.com/submeter-ocorrencia</a></p>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>O campo "Pesquisar" corresponde ao preenchimento do endereço onde será efetuada a ocorrência. Por esse motivo, para além de a etiqueta estar visível junto ao campo, recomenda-se a utilização de uma designação mais descritiva, que identifique claramente a informação a introduzir pelo utilizador.</li>
+<li>Ao invés de apresentar dois campos para anexar ficheiros, devem utilizar apenas um campo <code>input type="file"</code> com o atributo <code>multiple</code>. Assim garantimos que o campo fotografia receba mais de um anexo.</li>
+<li>O campo <code>input type="file"</code> deve ter a sua label nomeada como "Fotografias". A label deve estar associada corretamente ao campo e deve ser visível.</li>
+<li>A instrução "(min.: 1; tamanho máximo p/ foto: 750 KB) * (.jpg, .jpeg, .png)" pode ser apresentada próximo ao campo, e deve estar associada a ele pelo atributo <code>aria-describedby</code>.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-4.2">Requisito 4.2 - É possível identificar os campos de preenchimento obrigatório quando se usa apenas um leitor de ecrã</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/48" class="issue-link" target="_blank" rel="noopener noreferrer">issue #48</a> <strong>Não é possível identificar campos obrigatórios com o leitor de ecrã</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 4.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>É possível identificar os campos de preenchimento obrigatório quando se usa apenas um leitor de ecrã.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n42">ver requisito 4.2 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências:</strong><br>Quando navegamos com um leitor de ecrã, existem campos obrigatórios que não estão sendo identificados programaticamente como tal. Por exemplo, o campo de anexo é obrigatório e o leitor de ecrã anuncia como opcional.</p>
+<img src="https://github.com/user-attachments/assets/9f30681e-9c66-43f9-8eb6-46e83186081a" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+
+
+<img src="https://github.com/user-attachments/assets/cc2e40a1-8da1-4bd4-8edf-f182b9acbee9" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+<p><strong>URLs a verificar:</strong><br><a href="https://www.lagoadigital.com/submeter-ocorrencia">https://www.lagoadigital.com/submeter-ocorrencia</a></p>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Efetuar correção da issue #45  pois está diretamente relacionada com a estrutura do campo de anexos.</li>
+<li>No campo input type="file" devem inserir o atributo <code>required</code> ou <code>aria-required</code> para indicar que é obrigatório.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-4.3">Requisito 4.3 - É possível localizar e ler as mensagens de erro usando apenas um leitor de ecrã</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/49" class="issue-link" target="_blank" rel="noopener noreferrer">issue #49</a> <strong>Campos não apresentam mensagens de erro</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 4.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>É possível localizar e ler as mensagens de erro usando apenas um leitor de ecrã.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n43">ver requisito 4.3 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências:</strong><br>Os campos obrigatórios não estão apresentando mensagens de erro:</p>
+<img src="https://github.com/user-attachments/assets/75c6d410-1ea5-44f7-b841-8255dda1d3d9" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+
+
+<img src="https://github.com/user-attachments/assets/395ff2f3-1945-4760-8267-3b9dc039c00a" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+<br>
+
+<p><strong>URLs a verificar:</strong><br><a href="https://www.lagoadigital.com/submeter-ocorrencia">https://www.lagoadigital.com/submeter-ocorrencia</a></p>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>As mensagens de erro devem ser apresentadas em todos os campos obrigatórios. Elas devem ser posicionadas a seguir do campo.</li>
+<li>Elas devem estar associadas ao seu respectivo campo. Para isso, utilizar o atributo <code>aria-describedby</code>.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-5.1">Requisito 5.1 - A imagem ou gráfico tem um equivalente alternativo em texto curto e correto</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/65" class="issue-link" target="_blank" rel="noopener noreferrer">issue #65</a> <strong>Imagens decorativas ou redundantes com alternativa textual preenchida</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 5.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>A imagem ou gráfico tem um equivalente em texto curto e correto.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n51">ver requisito 5.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na página <a href="https://www.lagoadigital.com/">inicial</a>, as ilustrações do Marketplace ("Vendedor marketplace" e "Carrinho marketplace") e a ilustração da secção da app ("Imagem banner") são decorativas, mas têm alternativa textual. Nos cartões do Marketplace e das notícias, a imagem é uma ligação com <code>alt</code> igual ao título que surge ao lado numa segunda ligação para o mesmo destino (por exemplo, "15% de Desconto em Todos os Serviços de Saúde &amp; Beleza em Lagoa!"), pelo que as tecnologias de apoio anunciam o mesmo texto duas vezes.</p>
+<img src="https://github.com/user-attachments/assets/edb3adda-1367-4a3e-8b88-21a6b345a9cc" alt="R5 1-T2-figura1-alt-decorativas-e-redundantes" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Ilustrações do Marketplace e miniatura de um cartão com alternativa textual repetida.</em></p>
+<img src="https://github.com/user-attachments/assets/b5d1c43a-0c3d-4cdf-82e3-be69f1f534ce" alt="R5 1-T2-figura2-imagem-banner-decorativa" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Ilustração da secção da app com a alternativa textual "Imagem banner".</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Usar <code>alt=""</code> nas imagens decorativas e nas imagens cujo conteúdo já é dado pelo texto ao lado.</li>
+<li>Nos cartões, evitar duas ligações seguidas para o mesmo destino, por exemplo envolvendo imagem e título numa só ligação.</li>
+</ul>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/64" class="issue-link" target="_blank" rel="noopener noreferrer">issue #64</a> <strong>Imagens com alternativa textual com nome de ficheiro</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 5.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>A imagem ou gráfico tem um equivalente em texto curto e correto.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n51">ver requisito 5.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na página <a href="https://www.lagoadigital.com/mapa-de-locais">Mapa de locais</a>, as fotografias do Hotel Arcanjo apresentadas no painel lateral têm como alternativa textual o nome do ficheiro ("hotel-arcanjo", "hotel-arcanjo+(3)", "hotel-arcanjo+(4)" e "hotel-arcanjo+(5)"). Estas alternativas não descrevem o conteúdo das imagens, pelo que quem usa leitores de ecrã não percebe o que mostram.</p>
+<img src="https://github.com/user-attachments/assets/bac95b86-96a8-42fc-80e4-a7feaab43504" alt="R5 1-T1-figura1-alt-nome-ficheiro" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Fotografias do Hotel Arcanjo com alternativa textual igual ao nome do ficheiro.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/mapa-de-locais">https://www.lagoadigital.com/mapa-de-locais</a></li>
+<li>(Verificar os restantes locais do mapa e as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Descrever o conteúdo de cada fotografia na alternativa textual (por exemplo, "Quarto do Hotel Arcanjo com cama de casal e janela com vista para o mar"), de forma breve, ou usar <code>alt=""</code> se a imagem for decorativa.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-5.2">Requisito 5.2 - O gráfico é acompanhado de uma descrição longa</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/66" class="issue-link" target="_blank" rel="noopener noreferrer">issue #66</a> <strong>Gráfico sem descrição longa</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 5.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>O gráfico é acompanhado de uma descrição longa.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n52">ver requisito 5.2 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na página <a href="https://www.lagoadigital.com/eixos-de-intervencao-e-beneficios">Eixos de Intervenção e Benefícios</a>, o infográfico dos eixos de intervenção é uma imagem com a alternativa textual "Eixos de Intervenção". Os seis eixos (por exemplo, "1 - Conectividade e harmonização" e "2 - Plataformas eletrónicas") só existem na imagem, sem descrição longa, <code>aria-describedby</code>, <code>&lt;figcaption&gt;</code> ou texto equivalente na página. Quem usa leitores de ecrã não tem acesso à informação.</p>
+<img src="https://github.com/user-attachments/assets/9dcf5f2a-9d0e-47d4-9747-a34a3f981415" alt="R5 2-figura1-infografico-sem-descricao-longa" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Infográfico dos eixos de intervenção sem descrição longa.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/eixos-de-intervencao-e-beneficios">https://www.lagoadigital.com/eixos-de-intervencao-e-beneficios</a></li>
+<li>(Verificar as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Disponibilizar o conteúdo do infográfico como texto na página, por exemplo numa lista com os seis eixos, ou numa descrição longa associada à imagem através de <code>aria-describedby</code>.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-6.1">Requisito 6.1 - No corpo de um documento, o rácio de contraste entre a cor do texto normal (menor que 18 pontos ou menor que 14 pontos negrito) e a cor do fundo é superior a 4,5:1</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/50" class="issue-link" target="_blank" rel="noopener noreferrer">issue #50</a> <strong>O texto normal não tem contraste suficiente</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 6.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>No corpo de um documento, o rácio de contraste entre a cor do texto normal (menor que 18 pontos ou menor que 14 pontos negrito) e a cor do fundo é superior a 4,5:1.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n61">ver requisito 6.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências:</strong><br>O texto que informa o estado do toogle possui contraste abaixo do recomendado:</p>
+<img src="https://github.com/user-attachments/assets/6ef8cd47-3922-4d41-b7c8-729eff595547" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><strong>URLs a verificar:</strong><br><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a> - preferências de consentimento</p>
+<p><strong>Recomendações:</strong><br>Alterar o contraste do texto para que tenha, no mínimo, 4,5:1</p>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-7.1">Requisito 7.1 - Deve ser possível ativar os botões de controlo do leitor quer com o rato quer com o teclado</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/62" class="issue-link" target="_blank" rel="noopener noreferrer">issue #62</a> <strong>Reprodução automática de vídeo</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 7.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Deve ser possível ativar os botões de controlo do leitor quer com o rato quer com o teclado.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n71">ver requisito 7.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na página <a href="https://www.lagoadigital.com/">inicial</a>, o vídeo do banner (YouTube embebido) é reproduzido automaticamente ao carregar a página e fica em ciclo (<code>autoplay=1</code>, <code>mute=1</code> e <code>loop=1</code> no endereço do <code>&lt;iframe&gt;</code>), sem qualquer ação do utilizador. Os botões disponibilizados (pausar, som e legendas) são operáveis com rato e teclado, mas o vídeo não deve ser iniciado automaticamente, pelo que o critério não é cumprido.</p>
+<img src="https://github.com/user-attachments/assets/ec6026dc-1c61-46c6-ab5f-6f844457c89e" alt="R7 1-figura1-video-reproducao-automatica" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Vídeo da página inicial com reprodução automática e em ciclo.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Remover a reprodução automática (<code>autoplay</code>) e o ciclo (<code>loop</code>), e deixar que o utilizador inicie o vídeo através do botão de reprodução.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-8.3">Requisito 8.3 - Quando se retira a CSS, deve ser possível reconhecer a semântica dos diversos elementos</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/56" class="issue-link" target="_blank" rel="noopener noreferrer">issue #56</a> <strong>Blocos de ligações de navegação sem `&lt;nav&gt;` identificável</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 8.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando se retira o CSS, deve ser possível reconhecer a semântica dos diversos elementos.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n83">ver requisito 8.3 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>O website só tem uma <code>&lt;nav&gt;</code> (menu principal, <code>aria-label="Main menu"</code>). O menu do rodapé, com 6 ligações (<code>&lt;ul class="footer-menu"&gt;</code>), está num <code>&lt;div class="cell"&gt;</code> e não numa <code>&lt;nav&gt;</code>, pelo que não é reconhecido como região de navegação nem pode ser distinguido do menu principal. O mesmo se verifica nas 24 páginas.</p>
+<img src="https://github.com/user-attachments/assets/31aded5f-9128-4990-ae19-9c95d3fc93b7" alt="R8 3-T3-figura1-menu-rodape-sem-nav-v2 (1)" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Menu do rodapé fora de qualquer <code>&lt;nav&gt;</code>.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Colocar o menu do rodapé numa <code>&lt;nav&gt;</code> com um nome próprio (por exemplo, <code>aria-label="Rodapé"</code>), distinto do da navegação principal.</li>
+</ul>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/55" class="issue-link" target="_blank" rel="noopener noreferrer">issue #55</a> <strong>Ligações utilizadas como botões sem a semântica de botão</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 8.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando se retira o CSS, deve ser possível reconhecer a semântica dos diversos elementos.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n83">ver requisito 8.3 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Nas 24 páginas do website, o cabeçalho tem controlos que abrem ou fecham painéis, mas são <code>&lt;a href="#"&gt;</code> sem <code>role="button"</code> e não <code>&lt;button&gt;</code>:</p>
+<ul>
+<li>"Pesquisar" (<code>&lt;a href="#"&gt;</code>), sem qualquer indicação de estado;</li>
+<li>"Menu" (<code>&lt;a href="#" class="sr-only" aria-expanded="false" aria-controls="nav-menu-l1__nav-wrapper"&gt;</code>);</li>
+<li>"Translate" (<code>&lt;a href="#" class="js-wpml-ls-item-toggle" aria-haspopup="true" aria-expanded="false"&gt;</code>), sem <code>aria-controls</code>.</li>
+</ul>
+<p>As tecnologias de apoio anunciam-nos como ligações e não como botões, e a ligação com <code>href="#"</code> não tem destino.</p>
+<p>Na página de [Submeter ocorrência], a ligação "Política de Privacidade" também é um <code>&lt;a href="#"&gt;</code>.</p>
+<img src="https://github.com/user-attachments/assets/ec8a24d1-1ad2-4f8a-80bb-6490fd958751" alt="R8 3-T2-figura1-ligacoes-a-fazer-de-botao-v2" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Controlos "Pesquisar", "Menu" e "Translate" como ligações com <code>href="#"</code>, sem <code>role="button"</code>.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li><a href="https://www.lagoadigital.com/submeter-ocorrencia">https://www.lagoadigital.com/submeter-ocorrencia</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Usar <code>&lt;button type="button"&gt;</code> nos controlos que abrem painéis (Pesquisar, Menu, Translate), mantendo <code>aria-expanded</code> e <code>aria-controls</code>.</li>
+<li>Em cada ligação com <code>href="#"</code>, indicar o destino real ou, se abrir uma janela, usar um botão.</li>
+</ul>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/54" class="issue-link" target="_blank" rel="noopener noreferrer">issue #54</a> <strong>Elementos iguais agrupados sem recurso a lista</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 8.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando se retira o CSS, deve ser possível reconhecer a semântica dos diversos elementos.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n83">ver requisito 8.3 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na <a href="https://www.lagoadigital.com/">página inicial</a>, grupos de elementos iguais estão em <code>&lt;div&gt;</code> consecutivos, sem <code>&lt;ul&gt;</code> nem <code>&lt;li&gt;</code>, pelo que as tecnologias de apoio não anunciam que se trata de um conjunto nem quantos itens tem. Foram encontrados três grupos:</p>
+<ul>
+<li>cartões de Eventos: 4 <code>&lt;div class="cell"&gt;</code>, cada um com uma ligação;</li>
+<li>ofertas do Marketplace: 6 <code>&lt;div class="cell"&gt;</code>, cada um com uma ligação;</li>
+<li>cartões de Notícias: 3 <code>&lt;div class="cell"&gt;</code>, cada um com uma ligação.</li>
+</ul>
+<img src="https://github.com/user-attachments/assets/3172d613-d95e-4096-b560-d9f9e708a625" alt="R8 3-T1-figura1-eventos-sem-lista-v2" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Cartões de Eventos em <code>&lt;div&gt;</code> consecutivos, sem lista.</em></p>
+<img src="https://github.com/user-attachments/assets/7109c0a8-4612-46e7-aa44-dbcefc524df2" alt="R8 3-T1-figura2-marketplace-noticias-sem-lista-v2" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Ofertas do Marketplace em <code>&lt;div&gt;</code> consecutivos, sem lista.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Marcar cada grupo de elementos iguais como lista (<code>&lt;ul&gt;</code> com um <code>&lt;li&gt;</code> por elemento), como já acontece nas listagens de notícias e eventos.</li>
+</ul>
+<p>Referência: <a href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html">Understanding SC 1.3.1: Informação e relações</a></p>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/47" class="issue-link" target="_blank" rel="noopener noreferrer">issue #47</a> <strong>Campos incorretamente estruturados</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 8.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando se retira o CSS, deve ser possível reconhecer a semântica dos diversos elementos.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n83">ver requisito 8.3 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências:</strong><br>O campo de email e telefone estão estruturados como <code>input type="text"</code> sendo que correspondem a outro tipo de preenchimento:</p>
+<img src="https://github.com/user-attachments/assets/56e1ebd8-0e01-4195-9ca2-5afb8190f9fa" alt="" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><strong>URLs a verificar:</strong><br><a href="https://www.lagoadigital.com/submeter-ocorrencia">https://www.lagoadigital.com/submeter-ocorrencia</a></p>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Estruturar o campo de email como <code>input type="email"</code>.</li>
+<li>Estruturar o campo de telefone como <code>input type="tel"</code>.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-8.4">Requisito 8.4 - Quando se retira a CSS, a informação relevante permanece visível</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/52" class="issue-link" target="_blank" rel="noopener noreferrer">issue #52</a> <strong>Informação perdida quando o CSS é desligado</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 8.4</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando se retira o CSS, a informação relevante permanece visível.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n91">ver requisito 8.4 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Quando o CSS é desligado, há botões cuja função deixa de ser perceptível.</p>
+<p>Na <a href="https://www.lagoadigital.com/">página inicial</a>, os botões do vídeo ("Pausar vídeo", "Ativar som" e "Desativar legendas") mostram dois ícones cada um (por exemplo, reproduzir e pausa), sem texto e sem indicar qual é o estado atual nem a função do botão. O nome existe apenas em <code>aria-label</code>.</p>
+<p>No mapa da página de <a href="https://www.lagoadigital.com/estacionamento">Estacionamento</a>, os controlos "Layers" e "Fullscreen" ficam sem qualquer conteúdo visível, com 0 x 0 px, e só têm <code>title</code> ("Layers") ou <code>title</code> e <code>aria-label</code> ("Fullscreen"). Sem o CSS, perde-se por completo a informação de que existem e do que fazem.</p>
+<img src="https://github.com/user-attachments/assets/5f98a6f3-7c51-4d19-8502-380f4c57fa52" alt="R8 4-figura1-controlos-video-css-desligado-v2" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Botões do vídeo da página inicial só com ícones, com o CSS desligado.</em></p>
+<img src="https://github.com/user-attachments/assets/81ce96e0-2503-4cd2-820e-4617087a1398" alt="R8 4-figura3-controlos-mapa-css-desligado" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Botão de fechar a pesquisa só com um ícone, com o CSS desligado.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li><a href="https://www.lagoadigital.com/estacionamento">https://www.lagoadigital.com/estacionamento</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Disponibilizar o nome dos botões através de texto dentro do próprio botão, idealmente visível. Esse texto pode ficar escondido visualmente, mas acessível às tecnologias de apoio e visível sem CSS, usando por exemplo a classe <code>.sr-only</code>:</li>
+</ul>
+<pre><code>.sr-only {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+</code></pre>
+<ul>
+<li>Nos botões de estado (pausa e reprodução, som, legendas), mostrar só o ícone do estado atual e indicar o estado no texto do botão.</li>
+<li>Aplicar o mesmo a todos os botões só com ícone do website, incluindo os controlos do mapa.</li>
+</ul>
+<p>Referência: <a href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html">Understanding SC 1.3.1: Informação e relações</a></p>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-9.1">Requisito 9.1 - Quando a caixa de diálogo é aberta, o foco (cursor do Browser) move-se para um elemento dentro da caixa de diálogo</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/57" class="issue-link" target="_blank" rel="noopener noreferrer">issue #57</a> <strong>Foco não é movido para a janela modal quando esta abre</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 9.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando a caixa de diálogo é aberta, o foco (cursor do Browser) move-se para um elemento dentro da caixa de diálogo<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n91">ver requisito 9.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na janela de preferências de cookies, aberta a partir do botão "Preferências de Consentimento", o foco não é movido para dentro da janela: depois de abrir com Enter, o elemento com foco continua a ser o <code>body</code>, e só com Tab o foco entra na janela. A janela é um <code>&lt;div class="cky-modal" tabindex="0"&gt;</code>, sem <code>role="dialog"</code> nem <code>aria-modal="true"</code>, pelo que as tecnologias de apoio não a anunciam como janela.</p>
+<p>Na janela de pesquisa, o foco passa para o campo de pesquisa ao abrir, pelo que o critério é cumprido nessa janela.</p>
+<img src="https://github.com/user-attachments/assets/dc78ce3c-4629-49df-ba27-73dff9a4b4ce" alt="R9 1-figura1-cookies-foco-nao-entra" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Janela de preferências de cookies aberta, sem <code>role="dialog"</code> e com o foco em <code>body</code>.</em></p>
+<img src="https://github.com/user-attachments/assets/9e6966c1-5639-4482-929e-5adeaf3ae14f" alt="R9 1-figura2-pesquisa-foco-entra" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Janela de pesquisa aberta, com o foco no campo de pesquisa.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Mover o foco para a janela de preferências de cookies ao abrir (por exemplo, para o título ou para o primeiro elemento focável) e marcá-la com <code>role="dialog"</code>, <code>aria-modal="true"</code> e um nome (<code>aria-labelledby</code> ou <code>aria-label</code>).</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-9.3">Requisito 9.3 - A caixa de diálogo tem de ter um mecanismo que permita sair ou fechar a caixa, quer através de teclado quer através de um dispositivo apontador</h4>
+<div class="requirement-content">
+<p><span class="status-ok"><span class="sr-only">etiqueta: </span>OK</span> (no entanto contém 1 melhoria que se recomenda efetuar)</p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/59" class="issue-link" target="_blank" rel="noopener noreferrer">issue #59</a> <strong>Mecanismo de fecho da janela modal sem a tecla Esc</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 9.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>A caixa de diálogo tem de ter um mecanismo que permita sair ou fechar a caixa, quer através de teclado quer através de um dispositivo apontador<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n93">ver requisito 9.3 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Ambas as janelas podem ser fechadas com o rato e com o teclado através do botão "Fechar". A janela de pesquisa fecha também com a tecla Esc. A janela de preferências de cookies não fecha com Esc, e o botão de fechar tem o nome acessível <code>[cky_preference_close_label]</code>, que é uma etiqueta por processar e não um texto legível.</p>
+<img src="https://github.com/user-attachments/assets/04d6999e-a3b7-4a8e-a067-bd4dea0c8561" alt="R9 3-figura1-cookies-fechar-esc" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Botão de fechar da janela de preferências de cookies, com o nome <code>[cky_preference_close_label]</code>.</em></p>
+<img src="https://github.com/user-attachments/assets/d4fb0bd6-6016-463c-917b-8633f0708b36" alt="R9 3-figura2-pesquisa-fechar" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Botão de fechar da janela de pesquisa, que fecha com Esc, Enter e rato.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Permitir fechar a janela de preferências de cookies com a tecla Esc.</li>
+<li>Dar ao botão de fechar um nome acessível legível, por exemplo "Fechar".</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-9.4">Requisito 9.4 - Quando a caixa de diálogo fecha, o foco (cursor do Browser) deve voltar ao elemento interativo que a invocou</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/60" class="issue-link" target="_blank" rel="noopener noreferrer">issue #60</a> <strong>Foco não regressa ao elemento que abriu a janela modal</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 9.4</span></div>
+                <div class="issue-content"><blockquote>
+<p>Quando a caixa de diálogo fecha, o foco (cursor do Browser) deve voltar ao elemento interativo que a invocou<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n94">ver requisito 9.4 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na janela de preferências de cookies, depois de fechada (com o botão "Fechar"), o foco não regressa ao botão "Preferências de Consentimento" que a abriu: o elemento com foco passa a ser o <code>body</code>, e o utilizador de teclado perde a posição na página.</p>
+<p>Na janela de pesquisa, o foco regressa ao botão "Pesquisar" depois de fechar com Esc, com o botão "Fechar" e com o rato, pelo que o critério é cumprido nessa janela.</p>
+<img src="https://github.com/user-attachments/assets/4ed7e72f-844f-4e9b-9c8b-1a446daa1390" alt="R9 4-figura1-cookies-foco-nao-regressa" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Botão "Preferências de Consentimento" depois de a janela fechar, com o foco em <code>body</code>.</em></p>
+<img src="https://github.com/user-attachments/assets/cf7e091d-777d-4453-91d1-092542cec923" alt="R9 4-figura2-pesquisa-foco-regressa" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 2 - Botão "Pesquisar" com o foco depois de a janela de pesquisa fechar.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Ao fechar a janela de preferências de cookies, devolver o foco ao botão que a abriu.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-chk10-r-10.1">Requisito 10.1 - Nos ficheiros PDF é possível, no mínimo, extrair o conteúdo textual para formato TXT</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/61" class="issue-link" target="_blank" rel="noopener noreferrer">issue #61</a> <strong>Documento PDF sem texto extraível</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk 10 web</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 10.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Nos ficheiros PDF é possível, no mínimo, extrair o conteúdo textual para formato TXT.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-10aspetos#n101">ver requisito 10.1 na lista 10 aspetos</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na página da <a href="https://www.lagoadigital.com/acessibilidade">Declaração de Acessibilidade</a> é disponibilizado o documento PDF "Avaliação Acessibilidade My Monitor" (<code>avaliacao-automatica-acessibilidade-2026-09-30.pdf</code>). Verificou-se que o ficheiro é composto por 4 páginas, cada uma com uma única imagem (JPEG), sem qualquer texto: não existem operadores de texto, as fontes não têm mapeamento para Unicode, o documento não está etiquetado e não tem idioma definido. Desta forma, o texto não pode ser selecionado, copiado nem lido por tecnologias de apoio, e a informação do relatório fica inacessível a quem usa leitores de ecrã.</p>
+<img src="https://github.com/user-attachments/assets/8bbd6c34-bc9a-4434-a426-c85ebcc98940" alt="R10 1-figura1-pdf-sem-texto-extraivel-v3" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Ligação para o PDF e estrutura do ficheiro, com 4 imagens e sem texto extraível.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/acessibilidade">https://www.lagoadigital.com/acessibilidade</a></li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Gerar o PDF a partir do documento de origem (por exemplo, exportar do editor de texto ou da própria página), de forma que o texto seja real e não uma imagem da página.</li>
+<li>Definir o idioma do documento, o título e a estrutura (etiquetas de títulos, listas e tabelas).</li>
+<li>Em alternativa ou em complemento, disponibilizar o conteúdo do relatório em HTML na própria página.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+
+      </div>
+      <div class="checklist-section">
+        <h3 id="checklist-conteudo">Checklist Conteúdo</h3>
+        <p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+        
+      <p><strong>Nível de conformidade:</strong></p>
+        <ul>
+          <li><strong>Checklist Conteúdo</strong>: 64.7% (11/17)
+            <ul>
+              <li>Requisitos avaliados: 17 (17 aplicáveis)</li>
+              <li>Requisitos OK: 11</li>
+              <li>Requisitos NOK: 6</li>
+              
+            </ul>
+          </li>
+        </ul>
+    
+        <h4 class="requirement-title" id="req-conteudo-r-1.2">Requisito 1.2 - Os termos mais complexos têm uma definição agregada</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/19" class="issue-link" target="_blank" rel="noopener noreferrer">issue #19</a> <strong>Termos complexos sem definição (sem glossário)</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 1.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>Os termos mais complexos têm uma definição agregada.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-conteudo#n12">ver requisito 1.2 na lista Conteúdo</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Em nenhuma das páginas analisadas existe um glossário ou outro mecanismo que defina termos complexos, como "Bairro Comercial Digital", "Marketplace" ou "Eixos de Intervenção". O menu e o rodapé não têm ligação para um glossário. Quem não conhece estes termos não tem forma de os esclarecer no próprio site.</p>
+<img src="https://github.com/user-attachments/assets/353abdd1-a760-480f-860b-abb11374eef1" alt="R1 2-figura1-rodape" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Rodapé do website sem ligação para um glossário.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Criar uma página de glossário, com um único <code>&lt;h1&gt;</code>, termos e definições em lista de definições (<code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>) por ordem alfabética, e siglas com a forma por extenso.</li>
+<li>Disponibilizar a ligação ao glossário em todas as páginas, no menu ou no rodapé, sempre com o mesmo nome.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-conteudo-r-1.3">Requisito 1.3 - Cada bloco de conteúdo contém a sua data de atualização</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/20" class="issue-link" target="_blank" rel="noopener noreferrer">issue #20</a> <strong>Blocos de conteúdo sem data de atualização</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 1.3</span></div>
+                <div class="issue-content"><blockquote>
+<p>Cada bloco de conteúdo contém a sua data de atualização.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-conteudo#n13">ver requisito 1.3 na lista Conteúdo</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>As páginas de listagem e a página inicial não indicam a data da última atualização. As restantes 19 páginas do website apresentam "Atualizado a ...". Nas notícias aparece só a data de publicação de cada cartão.</p>
+<img src="https://github.com/user-attachments/assets/2d085158-0e76-4fa3-8641-199922397a83" alt="R1 3-figura1-noticias (1)" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Página sem indicação da data de atualização.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li><a href="https://www.lagoadigital.com/noticias">https://www.lagoadigital.com/noticias</a></li>
+<li><a href="https://www.lagoadigital.com/eventos-passados">https://www.lagoadigital.com/eventos-passados</a></li>
+<li><a href="https://www.lagoadigital.com/lista-eventos">https://www.lagoadigital.com/lista-eventos</a></li>
+<li><a href="https://www.lagoadigital.com/mapa-de-locais">https://www.lagoadigital.com/mapa-de-locais</a></li>
+<li>(Verificar as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Apresentar a data de atualização em cada bloco de conteúdo, tal como nas restantes páginas.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-conteudo-r-2.2">Requisito 2.2 - A informação secundária (datas, autores) utiliza, no mínimo, um tamanho de letra de 10 pontos</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/25" class="issue-link" target="_blank" rel="noopener noreferrer">issue #25</a> <strong>Informação secundária com tamanho inferior a 10 pt</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 2.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>A informação secundária (datas, autores) utiliza, no mínimo, um tamanho de letra de 10 pontos.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-conteudo#n22">ver requisito 2.2 na lista Conteúdo</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na <a href="https://www.lagoadigital.com/">página inicial</a>, nos cartões das notícias, foi encontrado que as datas de publicação (por exemplo, "09 Dez 2026") têm 12 px (9 pt), abaixo do mínimo de 10 pt (cerca de 13,33 px) para a informação secundária.</p>
+<img src="https://github.com/user-attachments/assets/28645668-caa8-4663-b64e-75ab37205ab2" alt="R2 2-figura1-datas-noticias" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Datas das notícias com tamanho de letra de 12 px.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Aumentar o tamanho de letra da informação secundária, como as datas dos cartões, para um mínimo de 10 pt (cerca de 13,33 px), aplicando-o a todo o website.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-conteudo-r-3.2">Requisito 3.2 - A navegação principal está sempre visível e sempre no mesmo local</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/28" class="issue-link" target="_blank" rel="noopener noreferrer">issue #28</a> <strong>R 3.2 - Conteúdo- Posição atual na navegação não evidenciada</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 3.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>A navegação principal está sempre visível e sempre no mesmo local.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-conteudo#n32">ver requisito 3.2 na lista Conteúdo</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>No menu compacto (ecrãs estreitos), a opção correspondente à página atual não tem destaque visual. Na página de <a href="https://www.lagoadigital.com/financiamento">Financiamento</a>, o item "Financiamento" tem a mesma cor (<code>rgb(12, 12, 12)</code>), o mesmo peso e a mesma decoração que os restantes itens. O atributo <code>aria-current="page"</code> existe, mas não tem expressão visual. Quando o menu abre, só o primeiro item (Marketplace) fica a azul-petróleo, por causa do foco e em todas as páginas. No menu horizontal de ecrãs largos a opção atual é destacada, pelo que o comportamento é inconsistente entre os dois menus. Na página de <a href="https://www.lagoadigital.com/marketplace">Marketplace</a> nenhum item de nenhum dos menus a representa, porque a ligação do menu vai para um website externo.</p>
+<img src="https://github.com/user-attachments/assets/9366534d-abaa-448d-ba3c-2f7a6bb0afa8" alt="image" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Menu compacto na página de Financiamento, com a opção atual sem destaque.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/financiamento">https://www.lagoadigital.com/financiamento</a></li>
+<li><a href="https://www.lagoadigital.com/marketplace">https://www.lagoadigital.com/marketplace</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Aplicar ao menu compacto o mesmo destaque visual do menu horizontal (cor, peso ou sublinhado, com contraste suficiente), mantendo <code>aria-current="page"</code>.</li>
+<li>Garantir que a página <code>/marketplace</code> tem no menu um item que a represente como posição atual, ou que a ligação externa seja identificada como tal.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-conteudo-r-4.1">Requisito 4.1 - Os documentos longos têm um índice no topo com hiperligações internas para o mesmo</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/30" class="issue-link" target="_blank" rel="noopener noreferrer">issue #30</a> <strong>Documento longo sem índice no topo</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 4.1</span></div>
+                <div class="issue-content"><blockquote>
+<p>Os documentos longos têm um índice no topo com hiperligações internas para o mesmo.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-conteudo#n41">ver requisito 4.1 na lista Conteúdo</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>A Política de Privacidade tem cerca de 9 700 caracteres. As secções são parágrafos a negrito e não títulos (<code>&lt;h2&gt;</code>), e não existe índice com ligações no topo. Quem usa tecnologias de apoio não consegue navegar por secções.</p>
+<img src="https://github.com/user-attachments/assets/63b95346-c3a0-4820-b163-8b5e2f0095d0" alt="R4 1-figura1-politica-privacidade" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Secções da Política de Privacidade marcadas só com negrito, sem títulos nem índice.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/politica-de-privacidade">https://www.lagoadigital.com/politica-de-privacidade</a></li>
+<li><a href="https://www.lagoadigital.com/politica-de-cookies">https://www.lagoadigital.com/politica-de-cookies</a></li>
+<li>(Verificar os restantes documentos longos do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Marcar os títulos das secções com <code>&lt;h2&gt;</code> e <code>&lt;h3&gt;</code> e acrescentar no topo um índice com ligações âncora para cada secção.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+<h4 class="requirement-title" id="req-conteudo-r-5.2">Requisito 5.2 - Os elementos interativos têm uma dimensão mínima de 44px CSS (44 pontos) (vertical e horizontal)</h4>
+<div class="requirement-content">
+<p><span class="status-nok"><span class="sr-only">etiqueta: </span>NOK</span></p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/35" class="issue-link" target="_blank" rel="noopener noreferrer">issue #35</a> <strong>Elementos interativos com menos de 44 px</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span><span class="label-tag label-requisito"><span class="sr-only">etiqueta: </span>R 5.2</span></div>
+                <div class="issue-content"><blockquote>
+<p>Os elementos interativos têm uma dimensão mínima de 44px CSS (44 pontos), vertical e horizontal.<br>– <a href="https://amagovpt.github.io/kit-selo/checklists/checklist-conteudo#n52">ver requisito 5.2 na lista Conteúdo</a></p>
+</blockquote>
+<p><strong>Evidências</strong></p>
+<p>Na <a href="https://www.lagoadigital.com/">página inicial</a>, foi encontrado que 15 elementos interativos têm dimensões inferiores a 44 px, por exemplo as ligações do menu do rodapé (24 px de altura), a ligação "Translate" do cabeçalho (28 x 16 px), as ligações "Câmara Municipal de Lagoa" e "Declaração de Acessibilidade" do rodapé (17 px de altura) e as ligações "Ver mais" (24 px de altura). Em ecrãs estreitos, os itens do menu também têm 24 px de altura.</p>
+<p>Os botões do painel de acessibilidade ("A-", "A+", "Sublinhar links", etc.), com 36 px de altura, foram apontados no ticket <a href="https://github.com/a11y-PT/report_222/issues/34">https://github.com/a11y-PT/report_222/issues/34</a> e não são considerados neste.</p>
+<img src="https://github.com/user-attachments/assets/c53f60e7-bb31-4ffe-8143-13c83274a9b9" alt="R5 2-figura1-rodape-largo-v3" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Ligações do rodapé com altura inferior a 44 px.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Garantir uma área mínima de 44 x 44 px em todos os elementos interativos.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+
+      </div>
+      <div class="checklist-section">
+        <h3 id="outras-violacoes">Outras violações</h3>
+        <div class="requirement-content">
+<p><span class="status-ok"><span class="sr-only">etiqueta: </span>OK</span> (no entanto contém 3 melhorias que se recomenda efetuar)</p>
+<p>Lista de evidências recolhidas:</p>
+<ul class="evidence-list">
+
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/34" class="issue-link" target="_blank" rel="noopener noreferrer">issue #34</a> <strong>Outras Violações - Uso inadequado de overlays de acessibilidade</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span><span class="label-tag label-outras"><span class="sr-only">etiqueta: </span>outras violações</span></div>
+                <div class="issue-content"><p><strong>Evidências</strong></p>
+<p>Os overlays de acessibilidade são frequentemente utilizados como soluções rápidas, mas não corrigem os problemas reais do website. Estas ferramentas funcionam como camadas sobrepostas ao código existente, sem resolver falhas estruturais como erros de semântica, foco, landmarks ou navegação por teclado.</p>
+<p>Em todo o <a href="https://www.lagoadigital.com/">website</a> é disponibilizado um botão "Accessibility Helper sidebar" que abre um painel com as opções "A-", "A+", "Navegação por teclado", "Fonte legível", "Sublinhar links", "Realçar links", "Limpar cookies", "Inverter cores", "Remover estilos" e "Tons de Cinza". Foi encontrado que:</p>
+<ul>
+<li>Em ecrãs estreitos, o painel abre sobre o menu de navegação e tapa parte dos itens (Marketplace, O Bairro Comercial Digital, Eixos de Intervenção e Benefícios, Financiamento e O Bairro).</li>
+<li>O botão que abre o painel tem o nome acessível "Accessibility Helper sidebar" e os botões de tamanho do texto têm os nomes "smaller font size" e "larger font size", em inglês num website em português.</li>
+<li>Os botões de opção (por exemplo, "Inverter cores") não têm <code>aria-pressed</code>, pelo que o estado ativo ou inativo não é transmitido às tecnologias de apoio.</li>
+<li>O contentor do painel não tem <code>role</code> nem nome acessível.</li>
+<li>Os botões do painel têm 36 px de altura, abaixo dos 44 px recomendados (ver R 5.2).</li>
+</ul>
+<p>Estas ferramentas transmitem uma falsa perceção de conformidade, mantendo problemas de acessibilidade para utilizadores reais.</p>
+<img src="https://github.com/user-attachments/assets/da5c24e6-b029-4b0b-b17a-f7e255381b50" alt="Outras-overlay-figura1-painel-sobre-menu" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Painel de acessibilidade aberto sobre o menu de navegação, tapando parte das opções.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a> (Plugin disponível em todo o website)</li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<p>Recomenda-se que a acessibilidade seja assegurada prioritariamente através de boas práticas nativas: uso correto de HTML semântico, navegação por teclado funcional, contraste adequado e compatibilidade com tecnologias de apoio. Os overlays não devem substituir a correção estrutural do site, pois a melhoria da acessibilidade deve começar na base do código e não depender exclusivamente de ferramentas externas. Sendo assim, devem ser removidos do website.</p>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/17" class="issue-link" target="_blank" rel="noopener noreferrer">issue #17</a> <strong>Outras violações - Ligações que abrem num novo separador sem aviso</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span><span class="label-tag label-outras"><span class="sr-only">etiqueta: </span>outras violações</span></div>
+                <div class="issue-content"><p><strong>Evidências</strong></p>
+<p>Na página inicial, 28 ligações abrem num novo separador (<code>target="_blank"</code>) sem qualquer aviso no texto, no <code>aria-label</code> ou no <code>title</code>, incluindo ligações internas do próprio website.</p>
+<p>Nas páginas de notícias e de eventos, a ligação "&lt; Marketplace" abre o site <code>comercionalagoa.pt</code> num novo separador, também sem aviso.</p>
+<img src="https://github.com/user-attachments/assets/030950d4-e416-4d74-b617-8b72774e78ee" alt="Outras-violacoes-novo-separador-figura1" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Marcação de uma ligação interna com <code>target="_blank"</code>.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/">https://www.lagoadigital.com/</a></li>
+<li><a href="https://www.lagoadigital.com/eventos/peca-de-teatro-divorciadas-evangelicas-e-vegetarianas">https://www.lagoadigital.com/eventos/peca-de-teatro-divorciadas-evangelicas-e-vegetarianas</a></li>
+<li>(Verificar todas as restantes páginas do website.)</li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Avisar no texto da ligação (por exemplo, "(abre num novo separador)") ou evitar abrir novos separadores.</li>
+</ul>
+<p>Referência: <a href="https://www.w3.org/WAI/WCAG21/Understanding/change-on-request.html">Understanding SC 3.2.5: Alteração a pedido</a></p>
+</div>
+              </li>
+              <li class="evidence-item">
+                <p><span class="visually-hidden">evidência: </span><a href="https://github.com/a11y-PT/report_222/issues/16" class="issue-link" target="_blank" rel="noopener noreferrer">issue #16</a> <strong>Outras violações - Página &quot;Marketplace&quot; sem conteúdo</strong></p>
+                <div class="evidence-labels"><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span><span class="label-tag label-outras"><span class="sr-only">etiqueta: </span>outras violações</span></div>
+                <div class="issue-content"><p><strong>Evidências:</strong></p>
+<p>Ao pesquisar "lagoa digital marketplace" no Google, aparece nos resultados a página <a href="https://www.lagoadigital.com/marketplace">Marketplace</a>. Ao abri-la, a página não tem conteúdo útil: apenas o título "Marketplace", o endereço <code>https://www.comercionalagoa.pt/</code> escrito em texto simples, sem ligação, e a data de atualização ("Atualizado a 17 Abr 2026"). Esta página não é acessível pela navegação do website (o item "Marketplace" do menu abre diretamente o website externo comercionalagoa.pt).</p>
+<img src="https://github.com/user-attachments/assets/6c32fd96-9362-4a35-8f1e-26c03390763d" alt="Outras-violacoes-pagina-sem-conteudo-figura1" class="evidence-image" style="max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+
+
+
+<p><em>Figura 1 - Página "Marketplace" apenas com o título, o endereço do website externo em texto simples e a data de atualização.</em></p>
+<p><strong>URLs a verificar:</strong></p>
+<ul>
+<li><a href="https://www.lagoadigital.com/marketplace">https://www.lagoadigital.com/marketplace</a></li>
+</ul>
+<p><strong>Recomendações:</strong></p>
+<ul>
+<li>Retirar a página, ou redirecioná-la para o website do comércio (<a href="https://www.comercionalagoa.pt/">https://www.comercionalagoa.pt/</a>), para que os utilizadores que chegam através de motores de pesquisa não encontrem uma página vazia.</li>
+<li>Se a página se mantiver, acrescentar conteúdo útil e transformar o endereço numa ligação com texto descritivo.</li>
+</ul>
+</div>
+              </li></ul>
+</div>
+
+      </div></section>
+
+    <section id="etiquetas" class="mb-5 report-section">
+      <h2>Significado das etiquetas utilizadas</h2>
+      <ul>
+        <li><span class="label-tag label-ok"><span class="sr-only">etiqueta: </span>OK</span> - status OK</li>
+        <li><span class="label-tag label-ok"><span class="sr-only">etiqueta: </span>corrigido</span> - status OK (corrigido)</li>
+        <li><span class="label-tag label-melhoria"><span class="sr-only">etiqueta: </span>melhoria</span> - status OK, mas pode melhorar</li>
+        <li><span class="label-tag label-nok"><span class="sr-only">etiqueta: </span>NOK</span> - status Not OK</li>
+        <li><span class="label-tag label-na"><span class="sr-only">etiqueta: </span>N/A</span> - status Não Aplicável</li>
+        <li><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk10 web</span> - checklist 10 Aspetos críticos de acessibilidade funcional</li>
+        <li><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk conteúdo</span> - checklist Conteúdo</li>
+        <li><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>chk transação</span> - checklist Transação</li>
+        <li><span class="label-tag label-outras"><span class="sr-only">etiqueta: </span>outras violações</span> - permite construir o subcapítulo "Outras violações", o qual integra o capítulo "Avaliações manuais"</li>
+        <li><span class="label-tag label-declaracao"><span class="sr-only">etiqueta: </span>dec a11y</span> - permite construir o capítulo "Declaração de acessibilidade e usabilidade"</li>
+        <li><span class="label-tag label-auto"><span class="sr-only">etiqueta: </span>av auto</span> - permite construir o capítulo "Avaliação automática"</li>
+        <li><span class="label-tag label-checklist"><span class="sr-only">etiqueta: </span>testes usabilidade</span> - permite construir o capítulo "Testes de usabilidade"</li>
+      </ul>
+    </section>
+
+  </div>
+  <footer class="report-footer">
+    <p>© 2026 ARTE - Agência para a Reforma Tecnológica do Estado, I.P. Todos os Direitos Reservados.</p>
+    <p><em lang="en">GitReports v1.0</em> - relatório gerado automaticamente a partir dos <em lang="en">issues</em> do GitHub</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
